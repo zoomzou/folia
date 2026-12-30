@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Folia</title>
+  <style>
+    :root { --bg: #f6f3ec; --card: #ffffff; --text: #222520; --muted: #5f655b; --accent: #425937; --border: #e3ded2; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 64px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 32px; }
+    h2 { margin: 28px 0 8px; font-size: 19px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    .meta { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="./index.html">&larr; Folia Home</a></p>
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective Date: December 30, 2026 &middot; App: Folia (<code>com.folia.reader</code>)</p>
+      <p>Folia is designed from the ground up as a <strong>local-first, privacy-respecting reader</strong>. We do not sell your personal information, run third-party advertising SDKs, or track you across apps and websites.</p>
+
+      <h2>1. Data Stored On Your Device</h2>
+      <ul>
+        <li>Imported documents (PDF, EPUB, DOCX, TXT, Markdown, HTML, images), OCR text, bookmarks, reading progress, pronunciation rules, audio caches, and downloaded neural voice models are stored locally on your device.</li>
+        <li>Text-to-speech synthesis using Apple Natural Voices, Kokoro Core ML, or Sherpa-ONNX runs completely offline on your device.</li>
+      </ul>
+
+      <h2>2. Optional iCloud Drive Sync</h2>
+      <p>When iCloud Drive is enabled on your Apple ID, Folia syncs your library metadata, supported documents, reading progress, bookmarks, AI conversations, and knowledge archives exclusively through your <strong>private Apple iCloud container</strong> (<code>iCloud.com.folia.reader</code>). We have no access to your iCloud data.</p>
+
+      <h2>3. Optional Third-Party AI &amp; TTS Services (BYOK)</h2>
+      <p>If you choose to configure your own API keys (for example, Microsoft Azure AI Speech, OpenAI, or a self-hosted Ollama/LM Studio server), those keys are stored securely in the <strong>Apple Keychain</strong> on your device. Requests go directly from your device to the endpoint you selected under that provider's own privacy policy.</p>
+
+      <h2>4. Purchases &amp; Subscriptions</h2>
+      <p>All subscriptions and one-time purchases are processed securely by Apple via <strong>StoreKit 2</strong>. Folia never receives or stores your payment card details.</p>
+
+      <h2>5. Calendar Access (Optional)</h2>
+      <p>Only when you tap &ldquo;Find Open Slots&rdquo; or &ldquo;Book Session&rdquo; in Goals &amp; Focus does Folia request Apple Calendar access to locate conflict-free reading blocks and create events on your chosen calendar. Calendar data never leaves your device.</p>
+
+      <h2>6. Local Network &amp; Wi-Fi Transfer (Optional)</h2>
+      <p>Local network access is used solely when you start the pairing-protected Wi-Fi Transfer server or connect to a self-hosted local server (e.g., Ollama).</p>
+
+      <h2>7. Children&rsquo;s Privacy &amp; Contact</h2>
+      <p>Folia does not knowingly collect personal information from children. If you have questions about this Privacy Policy, please contact us at <a href="mailto:ysgx@gmail.com">ysgx@gmail.com</a>.</p>
+
+      <hr style="border:0;border-top:1px solid #e3ded2;margin:28px 0;" />
+      <h2>隐私政策摘要（中文）</h2>
+      <p>Folia 采用<strong>本地优先</strong>架构：无第三方广告或跨应用追踪。文档、OCR 结果、书签、进度与离线神经语音推理均在你的设备本地完成；启用 iCloud 后仅同步至你的个人私有 iCloud 容器；自定义第三方 AI/TTS API Key 仅保存于系统钥匙串；内购与订阅由 Apple StoreKit 2 处理。如有疑问，请联系 <a href="mailto:ysgx@gmail.com">ysgx@gmail.com</a>。</p>
+    </div>
+  </div>
+</body>
+</html>
