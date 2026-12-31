@@ -3,50 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Support — Folia</title>
+  <title>Support &amp; Setup Guide — Folia</title>
   <style>
-    :root { --bg: #f6f3ec; --card: #ffffff; --text: #222520; --muted: #5f655b; --accent: #425937; --border: #e3ded2; }
+    :root { --bg: #f6f3ec; --card: #ffffff; --text: #222520; --muted: #5f655b; --accent: #425937; --accent-soft: rgba(66,89,55,.08); --border: #e3ded2; --code-bg: #f2efe7; }
+    * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 24px 64px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 40px 20px 64px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
-    h1 { margin: 0 0 8px; font-size: 32px; }
-    h2 { margin: 26px 0 8px; font-size: 19px; color: var(--accent); }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+    h2 { margin: 28px 0 10px; font-size: 20px; color: var(--accent); }
+    h3 { margin: 20px 0 8px; font-size: 16px; color: var(--text); }
     p, li { font-size: 15px; }
-    .box { background: rgba(66,89,55,.08); border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+    .box { background: var(--accent-soft); border: 1px solid rgba(66,89,55,.18); border-radius: 12px; padding: 14px 18px; margin: 16px 0; }
+    .callout { background: #fbf9f3; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 18px 0; }
+    .callout strong { color: var(--accent); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; background: var(--code-bg); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 18px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .toc { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+    .toc a { font-size: 13px; font-weight: 600; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+    ol, ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
     a { color: var(--accent); }
+    .muted { color: var(--muted); font-size: 13px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <p><a href="./index.html">&larr; Folia Home</a></p>
     <div class="card">
-      <h1>Support &amp; FAQ</h1>
+      <h1>Support &amp; Setup Guide</h1>
       <div class="box">
         <strong>Email Support / 邮件支持：</strong><a href="mailto:helvetiaprep@proton.me">helvetiaprep@proton.me</a><br />
         We typically reply within 24&ndash;48 hours.
       </div>
+      <div class="toc">
+        <a href="#zero-setup-en">Zero-Setup Offline Guide</a>
+        <a href="#api-guide-en">Optional API Guide (Azure / DeepSeek / Ollama)</a>
+        <a href="#guide-zh">中文配置指南</a>
+        <a href="#faq-en">FAQ</a>
+      </div>
 
-      <h2>How do I restore my purchases on another device?</h2>
+      <h2 id="zero-setup-en">Zero-Setup Offline Listening (Recommended)</h2>
+      <div class="callout">
+        <strong>99% of users do NOT need any API key.</strong><br />
+        Folia works completely offline right out of the box &mdash; no cloud account, no registration, and no credit card required for reading, listening, or local AI study features.
+      </div>
+      <ul>
+        <li><strong>Built-in Apple Natural Voices</strong>: Ready immediately upon install with unlimited listening across English, Chinese, Japanese, Korean, Spanish, French, German, Italian, and Portuguese.</li>
+        <li><strong>One-Tap Offline Neural Voices (Kokoro Core ML)</strong>: Open <strong>Voices &amp; Settings</strong> and tap <strong>Download</strong> on any recommended <strong>Kokoro Core ML</strong> pack (100 Chinese voices, plus English, Japanese, and French) for natural, completely offline narration with zero cloud costs.</li>
+        <li><strong>On-Device Study AI</strong>: Apple Intelligence (on supported devices) and Folia&rsquo;s built-in offline extractive engine power cited Q&amp;A, summaries, mind maps, and audio briefs without needing any third-party API key.</li>
+      </ul>
+
+      <h2 id="api-guide-en">Optional Cloud Voices &amp; AI Backend (3-Step Setup)</h2>
+      <p class="muted">Everything under <em>Voices &amp; Settings &rarr; Advanced / BYOK</em> is strictly optional. Any API key you enter is stored locally in your <strong>Apple Keychain</strong> and sent directly to the endpoint you choose.</p>
+
+      <h3>Option A: Microsoft Azure AI Speech (Free F0 Tier &mdash; 500,000 Chars / Month)</h3>
+      <p>Azure&rsquo;s permanent free tier (<strong>F0</strong>) includes 500,000 neural TTS characters every month &mdash; enough for dozens of hours of studio-quality narration.</p>
+      <ol>
+        <li>Sign in to the <a href="https://portal.azure.com/" target="_blank" rel="noopener">Azure Portal</a> (<code>portal.azure.com</code>) and search for <strong>Speech</strong> (Azure AI Speech).</li>
+        <li>Click <strong>Create</strong>, choose any nearby region (e.g., <code>eastus</code>, <code>westus2</code>, or <code>eastasia</code>), and select Pricing Tier <strong>Free F0</strong>.</li>
+        <li>After deployment, open <strong>Keys and Endpoint</strong>, copy <strong>Key 1</strong> and <strong>Location/Region</strong> (e.g. <code>eastus</code>), and paste them into Folia under <strong>Voices &amp; Settings &rarr; Advanced Cloud TTS &rarr; Microsoft Azure AI Speech</strong>.</li>
+      </ol>
+
+      <h3>Option B: Optional AI Study Assistant (DeepSeek / OpenAI / Local Ollama on Mac)</h3>
+      <p>For deeper book-chat reasoning and full-book knowledge archives, you can connect any OpenAI-compatible endpoint under <strong>Voices &amp; Settings &rarr; AI &amp; iCloud Sync</strong>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Provider</th>
+              <th>Base URL</th>
+              <th>Model Name</th>
+              <th>API Key</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DeepSeek</strong><br /><span class="muted">Low-cost cloud</span></td>
+              <td><code>https://api.deepseek.com/v1</code></td>
+              <td><code>deepseek-chat</code></td>
+              <td>Your DeepSeek API key</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong><br /><span class="muted">Official cloud</span></td>
+              <td><code>https://api.openai.com/v1</code></td>
+              <td><code>gpt-4o-mini</code></td>
+              <td>Your OpenAI API key</td>
+            </tr>
+            <tr>
+              <td><strong>Ollama (Mac)</strong><br /><span class="muted">100% free &amp; local</span></td>
+              <td><code>http://localhost:11434/v1</code></td>
+              <td><code>llama3.2</code> or <code>qwen2.5</code></td>
+              <td>Leave blank (no key needed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Tip for Ollama on Mac: install <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a>, run <code>ollama run qwen2.5</code> (or <code>llama3.2</code>) in Terminal, enter the Base URL and Model Name above, tap <strong>Save AI Config</strong>, and leave the API Key field empty.</p>
+
+      <h2 id="faq-en">Frequently Asked Questions</h2>
+      <h3>How do I restore my purchases on another device?</h3>
       <p>Sign in with the same Apple ID, open <strong>Folia &rarr; Voices &amp; Settings &rarr; Manage / Upgrade &rarr; Restore Purchases</strong>.</p>
 
-      <h2>How do I cancel a subscription?</h2>
+      <h3>How do I cancel a subscription?</h3>
       <p>On iPhone/iPad open <strong>Settings &rarr; Apple Account &rarr; Subscriptions &rarr; Folia</strong>. On Mac open the <strong>App Store &rarr; Account Settings &rarr; Subscriptions</strong>.</p>
 
-      <h2>How does offline neural voice downloading work?</h2>
+      <h3>How does offline neural voice downloading work?</h3>
       <p>Open <strong>Voices &amp; Settings</strong>, choose a recommended <strong>Kokoro Core ML</strong> or <strong>Sherpa-ONNX</strong> voice pack, and tap Download. Downloads support resume after interruption and automatic fallback if offline.</p>
 
-      <h2>Why isn&rsquo;t iCloud sync showing my books yet?</h2>
+      <h3>Why isn&rsquo;t iCloud sync showing my books yet?</h3>
       <p>Ensure iCloud Drive is enabled on Mac, iPhone, and iPad under the same Apple ID. You can view sync status and retry failed items under <strong>Voices &amp; Settings &rarr; AI &amp; iCloud Sync</strong>.</p>
 
-      <h2>How do I transfer books from Windows or another computer?</h2>
+      <h3>How do I transfer books from Windows or another computer?</h3>
       <p>Open <strong>Home &rarr; Wi-Fi Transfer</strong> in Folia to start a pairing-code-protected local web uploader. Only devices with the temporary pairing code can upload files.</p>
 
-      <hr style="border:0;border-top:1px solid #e3ded2;margin:28px 0;" />
-      <h2>常见问题（中文）</h2>
+      <hr />
+
+      <h2 id="guide-zh">免配置离线方案 &amp; 可选 API 3 步配置指南（简体中文）</h2>
+      <div class="callout">
+        <strong>99% 的用户完全不需要注册或填写任何 API Key。</strong><br />
+        Folia 默认即可完全离线使用，无需登录账号、无需绑卡，也不产生任何云端流量费用。
+      </div>
+      <ul>
+        <li><strong>Apple 原生自然语音（开箱即用）</strong>：安装后立即可用，免费不限时，支持中、英、日、韩及多门欧洲语言。</li>
+        <li><strong>一键下载 Kokoro Core ML 离线神经语音（强烈推荐）</strong>：打开「<strong>语音与设置</strong>」，点击推荐的 <strong>Kokoro Core ML</strong> 模型（内置 <strong>100 种中文音色</strong>，另有英语、日语、法语包）即可下载到本机离线朗读，音质自然且零费用。</li>
+        <li><strong>端侧 AI 伴读</strong>：在支持设备上可直接使用 Apple Intelligence；其他设备默认启用离线原文摘录引擎，同样支持带引用问答与思维导图。</li>
+      </ul>
+
+      <h3>可选方案 A：微软 Azure AI Speech（免费层 F0 每月白送 50 万字符）</h3>
+      <p>如果你希望使用微软演播级神经语音，其 <strong>Free F0</strong> 免费层每月提供 50 万字符，足够日常听书几十小时：</p>
+      <ol>
+        <li>登录 <a href="https://portal.azure.com/" target="_blank" rel="noopener">Azure 门户</a>（<code>portal.azure.com</code>），顶部搜索并打开 <strong>Speech（语音服务）</strong>。</li>
+        <li>点击 <strong>创建</strong>，选择就近区域（例如 <code>eastasia</code>、<code>eastus</code> 或 <code>westus2</code>），定价层务必选择 <strong>免费 F0（Free F0）</strong>。</li>
+        <li>创建完成后进入 <strong>密钥和终结点（Keys and Endpoint）</strong>，复制 <strong>密钥 1（Key 1）</strong> 和 <strong>位置/区域（Location/Region）</strong>，填入 Folia「<strong>语音与设置 &rarr; 高级云端语音（BYOK） &rarr; 微软 Azure AI Speech</strong>」即可。</li>
+      </ol>
+
+      <h3>可选方案 B：自定义 AI 问答大模型（DeepSeek / OpenAI / Mac 本机 Ollama）</h3>
+      <p>如需更强的跨书推理与全书知识档案分析，可在「<strong>语音与设置 &rarr; AI 与 iCloud 同步</strong>」填写以下任意兼容接口（密钥仅保存于系统钥匙串，不会上传至开发者）：</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>服务商</th>
+              <th>Base URL</th>
+              <th>模型名（Model）</th>
+              <th>API Key</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DeepSeek</strong><br /><span class="muted">高性价比中文优选</span></td>
+              <td><code>https://api.deepseek.com/v1</code></td>
+              <td><code>deepseek-chat</code></td>
+              <td>你的 DeepSeek API Key</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI</strong><br /><span class="muted">官方云端</span></td>
+              <td><code>https://api.openai.com/v1</code></td>
+              <td><code>gpt-4o-mini</code></td>
+              <td>你的 OpenAI API Key</td>
+            </tr>
+            <tr>
+              <td><strong>Ollama（Mac 本机）</strong><br /><span class="muted">完全免费 · 离线</span></td>
+              <td><code>http://localhost:11434/v1</code></td>
+              <td><code>qwen2.5</code> 或 <code>llama3.2</code></td>
+              <td>留空即可（无需密钥）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Mac 本机 Ollama 小贴士：安装 <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama</a> 后在终端执行 <code>ollama run qwen2.5</code>，按上表填入 Base URL 与模型名、API Key 留空并点击保存，即可免费在本地享受强力 AI 伴读。</p>
+
+      <h3>常见问题（中文）</h3>
       <ul>
         <li><strong>恢复购买</strong>：确保登录同一 Apple ID，前往「语音与设置 &rarr; 升级/管理 &rarr; 恢复购买」。</li>
         <li><strong>管理或取消订阅</strong>：在系统「设置 &rarr; Apple 账户 &rarr; 订阅 &rarr; Folia」中随时取消。</li>
         <li><strong>离线模型与 Wi-Fi 传书</strong>：在「语音与设置」下载 Kokoro Core ML 模型即可完全离线朗读；电脑传书请使用「首页 &rarr; Wi-Fi 传书」并输入临时配对码。</li>
+        <li><strong>iCloud 同步</strong>：确认 Mac、iPhone 与 iPad 登录同一 Apple ID 并开启 iCloud 云盘，失败项可在「语音与设置 &rarr; AI 与 iCloud 同步」一键重试。</li>
         <li><strong>联系开发者</strong>：<a href="mailto:helvetiaprep@proton.me">helvetiaprep@proton.me</a></li>
       </ul>
     </div>
